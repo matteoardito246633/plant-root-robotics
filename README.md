@@ -84,5 +84,5 @@ The reference model was trained on about 304k patches from the Y2B_23, Y2B_24 an
 
 - `feature_extraction.py` uses fixed lane dividers at x = 650, 1150, 1650 and 2150 px. These assume the standard 5-seedling dish at the usual resolution, so they need adjusting for other layouts or sizes.
 - The border blackout values in `model.predict` (105 / 50 / 25 px) were tuned for the training images.
-- Lengths are in pixels. No mm calibration is applied.
+- Lengths are in pixels. 
 - The evaluate step in `run_pipeline.py` is a stub. Gating happens inside `train.py`.
