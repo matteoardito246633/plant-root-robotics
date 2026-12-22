@@ -9,8 +9,8 @@ raw dish image ─► crop & pad ─► U-Net (256×256 patches) ─► root mas
 ```
 
 <p align="center">
-  <img src="docs/example_dish.png" alt="Raw petri dish with five seedlings" width="45%">
-  <img src="docs/example_prediction.png" alt="Predicted root mask for the same dish" width="45%">
+  <img src="plant%20capture.png" alt="Raw petri dish with five seedlings" width="45%">
+  <img src="plant%20segm.png" alt="Predicted root mask for the same dish" width="45%">
 </p>
 
 <p align="center"><em>Left: a raw dish holding five seedlings. Right: the U-Net output for the same dish, with each root separated into its own lane.</em></p>
@@ -21,6 +21,14 @@ raw dish image ─► crop & pad ─► U-Net (256×256 patches) ─► root mas
 2. **Segmentation.** The image is cut into 256×256 patches and each patch goes through a small U-Net (3 encoder and 3 decoder blocks, about 1.9M parameters, sigmoid output). The predictions are stitched back together and thresholded at 0.5.
 3. **Clean-up.** The dish rim at the borders is blanked out. Blobs that are small (under 100 px) or flat and wide are removed.
 4. **Feature extraction.** The mask is split into 5 vertical lanes, one per seedling. Components that cross a lane border are merged into the plant they belong to. Each plant is skeletonised, and the path from the crown (the topmost skeleton pixel) to the furthest tip, favouring downward tips, is traced by BFS. Each lane gets a root length in px, a path, a tip coordinate and a mean-probability confidence score.
+
+## Robot simulation
+
+The tip coordinates are what the pipeline exists to produce. This is a PyBullet simulation of a liquid-handling arm using them, moving to each root tip in turn and marking the inoculation point.
+
+<p align="center">
+  <img src="demo/simulation_recording.gif" alt="Simulated liquid-handling arm inoculating each root tip" width="60%">
+</p>
 
 ## Repository layout
 
@@ -46,7 +54,8 @@ notebooks/
   petridishextract.ipynb   dish-cropping prototype
   task5_training.ipynb     original model training run
   task_8.ipynb             original Kaggle root-length submission
-docs/                    README figures
+plant capture.png        README figure: raw dish
+plant segm.png           README figure: predicted mask
 ```
 
 ## Setup
